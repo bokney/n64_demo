@@ -13,6 +13,8 @@ static entity_t cam_entity = MAX_ENTITIES;
 static entity_t boat_entity = MAX_ENTITIES;
 static entity_t lighting_entity = MAX_ENTITIES;
 
+static xm64player_t music;
+
 static float prev_x = 0.0f;
 static int travel_dir = 1;
 #define BOUND_X 40.0f
@@ -49,6 +51,9 @@ void gameplay_init(void) {
         .direction = ldir,
         .is_active = true
     });
+
+    xm64player_open(&music, "rom:/audio/CLEAR_FOG_01.xm64");
+    xm64player_play(&music, 0);
 }
 
 uint8_t gameplay_update(void) {
@@ -82,5 +87,8 @@ uint8_t gameplay_exit(void) {
     ecs_destroy_entity(&boat_entity);
     ecs_destroy_entity(&lighting_entity);
     ecs_destroy_entity(&cam_entity);
+
+    xm64player_stop(&music);
+    xm64player_close(&music);
     return 0;
 }
