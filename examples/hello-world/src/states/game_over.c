@@ -1,6 +1,6 @@
 #include "game_over.h"
-#include "../systems/input.h"
-#include "../game.h"
+#include "systems/input.h"
+#include "game.h"
 
 void game_over_init(void) {
 }

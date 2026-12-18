@@ -3,7 +3,7 @@
 
 #include "game.h"
 #include "state/state.h"
-#include "game_states/state_registry.h"
+#include "states/state_registry.h"
 #include "systems/render.h"
 #include "systems/input.h"
 #include "systems/camera.h"

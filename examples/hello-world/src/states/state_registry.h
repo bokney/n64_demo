@@ -2,7 +2,7 @@
 #define STATE_REGISTRY_H
 
 #include "state/state.h"
-#include "../game.h"
+#include "game.h"
 
 #define INITIAL_STATE STATE_SPLASH
 

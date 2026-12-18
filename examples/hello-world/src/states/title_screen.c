@@ -1,8 +1,8 @@
 #include <libdragon.h>
 #include "title_screen.h"
 #include "ecs/ecs.h"
-#include "../game.h"
-#include "../systems/input.h"
+#include "game.h"
+#include "systems/input.h"
 
 #define SCREEN_W 320.0f
 #define SCREEN_H 240.0f

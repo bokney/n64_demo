@@ -1,11 +1,11 @@
 #include "gameplay.h"
-#include "../systems/input.h"
-#include "../game.h"
+#include "systems/input.h"
+#include "game.h"
 #include "ecs/ecs.h"
-#include "../systems/transform_components.h"
-#include "../systems/render_components.h"
-#include "../systems/camera_components.h"
-#include "../systems/lighting_components.h"
+#include "systems/transform_components.h"
+#include "systems/render_components.h"
+#include "systems/camera_components.h"
+#include "systems/lighting_components.h"
 #include <t3d/t3d.h>
 #include <t3d/t3dmodel.h>
 
