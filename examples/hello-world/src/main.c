@@ -1,6 +1,4 @@
-#include <libdragon.h>
-#include <t3d/t3d.h>
-
+#include <framework/runtime.h>
 #include "game.h"
 #include "state/state.h"
 #include "states/state_registry.h"
@@ -9,59 +7,34 @@
 #include "systems/camera.h"
 #include "ecs/ecs.h"
 
-#define LOGIC_RATE_HZ 60
-#define TICKS_PER_UPDATE (TICKS_PER_SECOND / LOGIC_RATE_HZ)
+static state current_state;
+
+static void hello_init(void) {
+    state_registry_load(&current_state, INITIAL_STATE);
+}
+
+static bool hello_update(void) {
+    joypad_poll();
+    input_update();
+    ecs_tick_logic(input_action_held);
+    camera_system_update();
+
+    uint32_t next_state = state_update(&current_state);
+    if (next_state != STATE_NONE &&
+        state_registry_load(&current_state, (uint8_t)next_state) != STATE_NONE) {
+        return true;
+    }
+
+    return false;
+}
+
+static void hello_render(surface_t *display) {
+    rdpq_attach_clear(display, display_get_zbuf());
+    render_tick(display, &current_state);
+    rdpq_detach_show();
+}
 
 int main(void) {
-    display_init(RESOLUTION_320x240, DEPTH_16_BPP, 3, GAMMA_NONE, FILTERS_DISABLED);
-    rdpq_init();
-    t3d_init((T3DInitParams){});
-    dfs_init(DFS_DEFAULT_LOCATION);
-    audio_init(32000, 4);
-    mixer_init(32);
-    joypad_init();
-    timer_init();
-
-    state current_state;
-    uint8_t current_state_id = INITIAL_STATE;
-    state_registry_load(&current_state, current_state_id);
-
-    uint64_t current_time = timer_ticks();
-    uint64_t accumulator = 0;
-
-    for (;;) {
-        uint64_t new_time = timer_ticks();
-        accumulator += (new_time - current_time);
-        current_time = new_time;
-
-        if (audio_can_write()) {
-            short *audio_buf = audio_write_begin();
-            mixer_poll(audio_buf, audio_get_buffer_length());
-            audio_write_end();
-        }
-
-        while (accumulator >= TICKS_PER_UPDATE) {
-            joypad_poll();
-            input_update();
-            ecs_tick_logic(input_action_held);
-            camera_system_update();
-
-            uint32_t next_state = state_update(&current_state);
-
-            if (next_state != STATE_NONE) {
-                if (state_registry_load(&current_state, (uint8_t)next_state) != STATE_NONE) {
-                    accumulator = 0;
-                    break;
-                }
-            }
-
-            accumulator -= TICKS_PER_UPDATE;
-        }
-
-        surface_t* disp;
-        while(!(disp = display_try_get()));
-        rdpq_attach_clear(disp, display_get_zbuf());
-        render_tick(disp, &current_state);
-        rdpq_detach_show();
-    }
+    fw_runtime_run(hello_init, hello_update, hello_render);
+    return 0;
 }

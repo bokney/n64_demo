@@ -1,6 +1,6 @@
 V=1
 SOURCE_DIR=.
-CFLAGS += -Isrc -I../../framework/src
+CFLAGS += -Isrc -I../../framework/src -I../../framework/include
 BUILD_DIR=build
 
 include $(N64_INST)/include/n64.mk
