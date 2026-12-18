@@ -2,12 +2,12 @@
 #include <t3d/t3d.h>
 
 #include "game.h"
-#include "state.h"
-#include "states/state_registry.h"
+#include "state/state.h"
+#include "game_states/state_registry.h"
 #include "systems/render.h"
 #include "systems/input.h"
 #include "systems/camera.h"
-#include "ecs.h"
+#include "ecs/ecs.h"
 
 #define LOGIC_RATE_HZ 60
 #define TICKS_PER_UPDATE (TICKS_PER_SECOND / LOGIC_RATE_HZ)

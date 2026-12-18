@@ -1,7 +1,7 @@
 #ifndef CAMERA_COMPONENTS_H
 #define CAMERA_COMPONENTS_H
 
-#include "../ecs_components.h"
+#include "ecs/ecs_components.h"
 #include <libdragon.h>
 
 typedef struct {

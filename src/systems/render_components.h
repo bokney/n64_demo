@@ -1,7 +1,7 @@
 #ifndef RENDER_COMPONENTS_H
 #define RENDER_COMPONENTS_H
 
-#include "../ecs_components.h"
+#include "ecs/ecs_components.h"
 #include <libdragon.h>
 #include <t3d/t3d.h>
 #include <t3d/t3dmodel.h>

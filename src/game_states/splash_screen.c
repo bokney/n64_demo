@@ -1,7 +1,7 @@
 #include "splash_screen.h"
 #include <libdragon.h>
 #include "../game.h"
-#include "../ecs.h"
+#include "ecs/ecs.h"
 #include "../systems/input.h"
 
 static xm64player_t music;

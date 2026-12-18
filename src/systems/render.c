@@ -1,8 +1,8 @@
 #include "render.h"
-#include "../state.h"
+#include "state/state.h"
 #include "camera.h"
 #include "lighting.h"
-#include "../ecs.h"
+#include "ecs/ecs.h"
 #include <t3d/t3d.h>
 
 #define FB_COUNT 3

@@ -1,7 +1,7 @@
 #ifndef LIGHTING_COMPONENTS_H
 #define LIGHTING_COMPONENTS_H
 
-#include "../ecs_components.h"
+#include "ecs/ecs_components.h"
 #include <libdragon.h>
 #include <t3d/t3d.h>
 

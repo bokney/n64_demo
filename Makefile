@@ -1,11 +1,12 @@
 V=1
 SOURCE_DIR=.
+CFLAGS += -I./src
 BUILD_DIR=build
 
 include $(N64_INST)/include/n64.mk
 include tiny3d/t3d.mk
 
-SRC_DIRS := src src/states src/systems
+SRC_DIRS := src src/ecs src/state src/game_states src/systems
 
 C_FILES := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
 OBJS := $(C_FILES:%.c=$(BUILD_DIR)/%.o)

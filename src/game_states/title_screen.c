@@ -1,6 +1,6 @@
 #include <libdragon.h>
 #include "title_screen.h"
-#include "../ecs.h"
+#include "ecs/ecs.h"
 #include "../game.h"
 #include "../systems/input.h"
 

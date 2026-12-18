@@ -1,7 +1,7 @@
 #ifndef TRANSFORM_COMPONENTS_H
 #define TRANSFORM_COMPONENTS_H
 
-#include "../ecs_components.h"
+#include "ecs/ecs_components.h"
 
 typedef struct { float x, y, z; } Position;
 typedef struct { float pitch, yaw, roll; } Rotation;

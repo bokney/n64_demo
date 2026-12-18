@@ -1,5 +1,5 @@
 #include "main_menu.h"
-#include "../ecs.h"
+#include "ecs/ecs.h"
 #include "../systems/input.h"
 #include "../game.h"
 #include <t3d/t3d.h>

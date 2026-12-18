@@ -1,7 +1,7 @@
 #include "gameplay.h"
 #include "../systems/input.h"
 #include "../game.h"
-#include "../ecs.h"
+#include "ecs/ecs.h"
 #include "../systems/transform_components.h"
 #include "../systems/render_components.h"
 #include "../systems/camera_components.h"

@@ -1,5 +1,6 @@
 # Build artifacts
 build/
+filesystem/
 *.z64
 *.elf
 *.map
@@ -32,5 +33,5 @@ compile_commands.json
 # Test binaries
 test/bin/
 
-# Raw asset sources (not tracked; only DFS-ready files in filesystem/ are)
-assets/
+# Raw asset sources are part of the example project and should be tracked.
+# Generated/compiled asset output remains in filesystem/ until the example split.
