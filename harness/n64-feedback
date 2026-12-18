@@ -1,0 +1,66 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+MODE=${1:-host}
+ARTIFACT_DIR=${HARNESS_ARTIFACT_DIR:-"$ROOT/harness/artifacts/$(date +%Y%m%d-%H%M%S)"}
+
+mkdir -p "$ARTIFACT_DIR"
+
+if [ "$MODE" = "host" ]; then
+    exec make -C "$ROOT" feedback
+fi
+
+if [ "$MODE" != "n64" ]; then
+    echo "usage: $0 [host|n64]" >&2
+    exit 6
+fi
+
+: "${N64_ROM:?N64_ROM must point to the diagnostic ROM}"
+: "${N64_EMULATOR:?N64_EMULATOR must name the emulator executable}"
+: "${N64_SCREENSHOT_COMMAND:?N64_SCREENSHOT_COMMAND must capture {output}}"
+: "${N64_OCR:=tesseract}"
+: "${N64_WAIT_SECONDS:=3}"
+: "${N64_EXPECT:=RESULT: PASS}"
+
+if ! command -v "$N64_EMULATOR" >/dev/null 2>&1; then
+    echo "feedback: UNAVAILABLE (emulator not found: $N64_EMULATOR)" >&2
+    exit 3
+fi
+if ! command -v "$N64_OCR" >/dev/null 2>&1; then
+    echo "feedback: UNAVAILABLE (OCR not found: $N64_OCR)" >&2
+    exit 5
+fi
+
+SCREENSHOT="$ARTIFACT_DIR/screenshot.png"
+OCR_OUTPUT="$ARTIFACT_DIR/ocr.txt"
+EMULATOR_LOG="$ARTIFACT_DIR/emulator.log"
+
+echo "[PASS] configuration"
+"$N64_EMULATOR" ${N64_EMULATOR_ARGS:-} "$N64_ROM" >"$EMULATOR_LOG" 2>&1 &
+EMULATOR_PID=$!
+trap 'kill "$EMULATOR_PID" 2>/dev/null || true' EXIT INT TERM
+
+sleep "$N64_WAIT_SECONDS"
+
+SCREENSHOT_COMMAND=$(printf '%s' "$N64_SCREENSHOT_COMMAND" | sed "s|{output}|$SCREENSHOT|g; s|{rom}|$N64_ROM|g")
+if ! sh -c "$SCREENSHOT_COMMAND"; then
+    echo "feedback: FAIL (screenshot capture)" >&2
+    exit 4
+fi
+echo "[PASS] screenshot"
+
+if ! "$N64_OCR" "$SCREENSHOT" "$ARTIFACT_DIR/ocr" >/dev/null 2>&1; then
+    echo "feedback: FAIL (OCR)" >&2
+    exit 5
+fi
+mv "$ARTIFACT_DIR/ocr.txt" "$OCR_OUTPUT"
+
+cat "$OCR_OUTPUT"
+if grep -Fq "$N64_EXPECT" "$OCR_OUTPUT" && ! grep -Fq "RESULT: FAIL" "$OCR_OUTPUT"; then
+    echo "feedback: PASS"
+    exit 0
+fi
+
+echo "feedback: FAIL (diagnostic marker missing or failed)" >&2
+exit 1

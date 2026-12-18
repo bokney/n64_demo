@@ -3,6 +3,7 @@ build/
 filesystem/
 examples/*/build/
 examples/*/filesystem/
+harness/artifacts/
 *.z64
 *.elf
 *.map

@@ -1,4 +1,4 @@
-.PHONY: all example-hello-world framework-smoke feedback test clean
+.PHONY: all example-hello-world framework-smoke feedback feedback-n64 test clean
 
 all: example-hello-world
 
@@ -13,6 +13,9 @@ feedback:
 	@$(MAKE) test
 	@$(MAKE) framework-smoke
 	@echo "feedback: PASS"
+
+feedback-n64:
+	./harness/n64-feedback n64
 
 test:
 	$(MAKE) -C tests test
