@@ -16,12 +16,19 @@ if [ "$MODE" != "n64" ]; then
     exit 6
 fi
 
-: "${N64_ROM:?N64_ROM must point to the diagnostic ROM}"
+: "${N64_ROM:=$ROOT/examples/framework-diagnostics/framework-diagnostics.z64}"
+: "${N64_BUILD_COMMAND:=make -C examples/framework-diagnostics}"
 : "${N64_EMULATOR:?N64_EMULATOR must name the emulator executable}"
 : "${N64_SCREENSHOT_COMMAND:?N64_SCREENSHOT_COMMAND must capture {output}}"
 : "${N64_OCR:=tesseract}"
 : "${N64_WAIT_SECONDS:=3}"
 : "${N64_EXPECT:=RESULT: PASS}"
+
+if ! (cd "$ROOT" && sh -c "$N64_BUILD_COMMAND") >"$ARTIFACT_DIR/build.log" 2>&1; then
+    echo "feedback: FAIL (diagnostic ROM build)" >&2
+    exit 2
+fi
+echo "[PASS] diagnostic ROM build"
 
 if ! command -v "$N64_EMULATOR" >/dev/null 2>&1; then
     echo "feedback: UNAVAILABLE (emulator not found: $N64_EMULATOR)" >&2

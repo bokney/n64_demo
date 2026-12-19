@@ -1,4 +1,4 @@
-.PHONY: all example-hello-world framework-smoke feedback feedback-n64 test clean
+.PHONY: all example-hello-world framework-smoke framework-diagnostics feedback feedback-n64 test clean
 
 all: example-hello-world
 
@@ -7,6 +7,9 @@ example-hello-world:
 
 framework-smoke:
 	$(MAKE) -C examples/framework-smoke run
+
+framework-diagnostics:
+	$(MAKE) -C examples/framework-diagnostics
 
 feedback:
 	@echo "=== framework feedback ==="
