@@ -1,6 +1,6 @@
-# Hello World — N64 Homebrew
+# N64 Demo Framework
 
-Nintendo 64 homebrew game template built with **libdragon**.
+Reusable Nintendo 64 application boilerplate built with **libdragon** and **tiny3d**. The current Hello World project is a consumer example of the framework.
 
 ## Features
 
@@ -24,8 +24,7 @@ Nintendo 64 homebrew game template built with **libdragon**.
 ## Building
 
 ```bash
-libdragon make clean
-libdragon make
+make
 ```
 
 Requires the libdragon submodule and N64 toolchain installed.
@@ -33,7 +32,7 @@ Requires the libdragon submodule and N64 toolchain installed.
 ## Testing
 
 ```bash
-make -C test test
+make test
 ```
 
 Unit tests run on the host using [Unity](https://github.com/ThrowTheSwitch/Unity) with mock headers for `libdragon` and `t3d`, so no N64 hardware or emulator is needed.
@@ -41,33 +40,8 @@ Unit tests run on the host using [Unity](https://github.com/ThrowTheSwitch/Unity
 ## Project Structure
 
 ```
-src/
-  main.c                         — engine entry point, fixed-timestep loop
-  game.h                         — StateID enum, shared game types
-  state.{c,h}                    — phase-based state machine (init/update/exit)
-  ecs.{c,h}                      — entity manager, component storage, logic dispatch
-  ecs_components.h               — core entity/component types
-   states/
-     splash_screen.{c,h}          — splash with animated box + music
-     title_screen.{c,h}           — title screen skeleton
-     main_menu.{c,h}              — main menu
-     gameplay.{c,h}               — gameplay loop
-     game_over.{c,h}              — game over screen
-     state_registry.{c,h}         — routes StateID to concrete state functions
-  systems/
-    input.{c,h}                  — action mapping, deadzone, edge detection
-    input_components.{c,h}       — input component storage
-    render.{c,h}                 — RDPQ drawing system, ECS render queries
-    render_components.{c,h}      — renderable mesh/sprite components
-    camera.{c,h}                 — 3D camera system (view/proj matrices)
-    camera_components.{c,h}      — camera component storage
-    lighting.{c,h}               — lighting system (apply to viewport)
-    lighting_components.{c,h}    — light source components
-assets/                          — source assets (models, audio, sprites)
-  models/*.glb                   — 3D models → compiled to .t3dm
-  audio/*.xm                     — XM tracks → compiled to .xm64
-  sprites/*.png                  — sprites → compiled to .sprite
-filesystem/                      — DFS root: compiled assets + raw files
-test/                            — host-compiled Unity tests (state, ecs)
-  mocks/                         — stub headers for libdragon and t3d
+framework/                 — reusable ECS, state, input, camera, lighting, and rendering
+examples/hello-world/      — consumer application, states, and source assets
+tests/                     — host-compiled Unity tests and mocks
+filesystem/                — ignored generated example output
 ```

@@ -1,6 +1,11 @@
 # Build artifacts
 build/
 filesystem/
+examples/*/build/
+examples/*/filesystem/
+harness/artifacts/
+harness/.find-window
+harness/.capture-window
 *.z64
 *.elf
 *.map
@@ -22,6 +27,7 @@ compile_commands.json
 .cache/
 .idea/
 .vscode/
+.DS_Store
 *.swp
 *.swo
 *~
@@ -32,6 +38,7 @@ compile_commands.json
 
 # Test binaries
 test/bin/
+tests/bin/
 
 # Raw asset sources are part of the example project and should be tracked.
 # Generated/compiled asset output remains in filesystem/ until the example split.
