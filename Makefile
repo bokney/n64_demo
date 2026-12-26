@@ -3,13 +3,13 @@
 all: example-hello-world
 
 example-hello-world:
-	$(MAKE) -C examples/hello-world
+	cd examples/hello-world && libdragon make
 
 framework-smoke:
 	$(MAKE) -C examples/framework-smoke run
 
 framework-diagnostics:
-	$(MAKE) -C examples/framework-diagnostics
+	cd examples/framework-diagnostics && libdragon make
 
 feedback:
 	@echo "=== framework feedback ==="

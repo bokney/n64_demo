@@ -4,7 +4,7 @@
 
 #define LOGIC_RATE_HZ 60
 
-static void fw_runtime_platform_init(void) {
+static void runtime_platform_init(void) {
     display_init(RESOLUTION_320x240, DEPTH_16_BPP, 3, GAMMA_NONE, FILTERS_DISABLED);
     rdpq_init();
     t3d_init((T3DInitParams){});
@@ -15,7 +15,7 @@ static void fw_runtime_platform_init(void) {
     timer_init();
 }
 
-void fw_runtime_run(
+void runtime_run(
     void (*init)(void),
     bool (*update)(void),
     void (*render)(surface_t *display)) {
@@ -23,7 +23,7 @@ void fw_runtime_run(
         return;
     }
 
-    fw_runtime_platform_init();
+    runtime_platform_init();
 
     if (init != NULL) {
         init();

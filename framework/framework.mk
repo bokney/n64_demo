@@ -8,4 +8,4 @@ FRAMEWORK_C_FILES := $(wildcard \
 	$(FRAMEWORK_SRC_DIR)/ecs/*.c \
 	$(FRAMEWORK_SRC_DIR)/state/*.c \
 	$(FRAMEWORK_SRC_DIR)/systems/*.c \
-	$(FRAMEWORK_SRC_DIR)/runtime/*.c)
+	$(FRAMEWORK_ROOT)/runtime/*.c)

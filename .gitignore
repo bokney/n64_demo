@@ -4,6 +4,8 @@ filesystem/
 examples/*/build/
 examples/*/filesystem/
 harness/artifacts/
+harness/.find-window
+harness/.capture-window
 *.z64
 *.elf
 *.map
@@ -25,6 +27,7 @@ compile_commands.json
 .cache/
 .idea/
 .vscode/
+.DS_Store
 *.swp
 *.swo
 *~

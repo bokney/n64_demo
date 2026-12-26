@@ -1,5 +1,6 @@
 #include <stdbool.h>
 #include <stdint.h>
+#include <inttypes.h>
 
 #include <libdragon.h>
 
@@ -55,9 +56,9 @@ static void diagnostic_render(surface_t *display) {
     rdpq_text_printf(NULL, FONT_BUILTIN_DEBUG_MONO, 8, 80,
         "STATE: %s", state_pass ? "PASS" : "FAIL");
     rdpq_text_printf(NULL, FONT_BUILTIN_DEBUG_MONO, 8, 96,
-        "LOGIC_TICKS: %06u", logic_ticks);
+        "LOGIC_TICKS: %06" PRIu32, logic_ticks);
     rdpq_text_printf(NULL, FONT_BUILTIN_DEBUG_MONO, 8, 112,
-        "FRAMES: %06u", frames);
+        "FRAMES: %06" PRIu32, frames);
     rdpq_text_printf(NULL, FONT_BUILTIN_DEBUG_MONO, 8, 144,
         "RESULT: %s", ecs_pass && state_pass ? "PASS" : "FAIL");
     rdpq_detach_show();

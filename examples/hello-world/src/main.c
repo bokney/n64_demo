@@ -1,4 +1,4 @@
-#include <framework/runtime.h>
+#include <runtime.h>
 #include "game.h"
 #include "state/state.h"
 #include "states/state_registry.h"
@@ -35,6 +35,6 @@ static void hello_render(surface_t *display) {
 }
 
 int main(void) {
-    fw_runtime_run(hello_init, hello_update, hello_render);
+    runtime_run(hello_init, hello_update, hello_render);
     return 0;
 }
